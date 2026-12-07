@@ -5,9 +5,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
+<<<<<<< HEAD
     <artifactId>StreamPlus</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>StreamPlus</name>
+=======
+    <artifactId>SteamPlus</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>SteamPlus</name>
+>>>>>>> dbaa990ef7b153f1f6976d107fbf3cc59d879210
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -60,7 +66,11 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
+<<<<<<< HEAD
                             <mainClass>com.example.streamplus/com.example.streamplus.HelloApplication</mainClass>
+=======
+                            <mainClass>com.example.steamplus/com.example.steamplus.HelloApplication</mainClass>
+>>>>>>> dbaa990ef7b153f1f6976d107fbf3cc59d879210
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
