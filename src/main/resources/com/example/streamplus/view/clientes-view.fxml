@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@streamplus.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.streamplus.controller.ClientesController">
+    <children>
+        <AnchorPane prefHeight="80.0" prefWidth="900" style="-fx-background-color: #6A1B9A;">
+            <children>
+                <Label layoutX="24.0" layoutY="12.0" style="-fx-text-fill: white;" text="STREAMPLUS — ADMINISTRACIÓN DE CLIENTES">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+                <Label layoutX="24.0" layoutY="42.0" style="-fx-text-fill: white;" text="Registro, consulta y mantenimiento de clientes">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+        <Label layoutX="24" layoutY="96" text="Formulario de cliente">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label layoutX="24" layoutY="134" text="RUT:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtRut" layoutX="170" layoutY="131" prefHeight="27.0" prefWidth="210" promptText="12345678-9" />
+        <Label layoutX="400" layoutY="134" text="Nombre completo:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtNombreCompleto" layoutX="560" layoutY="131" prefHeight="27.0" prefWidth="316" />
+        <Label layoutX="24" layoutY="172" text="Correo:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtCorreo" layoutX="170" layoutY="169" prefHeight="27.0" prefWidth="210" promptText="correo@dominio.cl" />
+        <Label layoutX="400" layoutY="172" text="Teléfono:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="txtTelefono" layoutX="560" layoutY="169" prefHeight="27.0" prefWidth="180" promptText="9 dígitos" />
+        <Button fx:id="btnCrear" layoutX="24" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" style="-fx-background-color: GREEN; -fx-text-fill: white;" text="CREAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnEditar" layoutX="150" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" style="-fx-background-color: #1E90FF; -fx-text-fill: white;" text="EDITAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnEliminar" layoutX="276" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" style="-fx-background-color: RED; -fx-text-fill: white;" text="ELIMINAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Button fx:id="btnLimpiar" layoutX="402" layoutY="216" mnemonicParsing="false" prefHeight="35.0" prefWidth="110" style="-fx-background-color: #708090; -fx-text-fill: white;" text="LIMPIAR">
+            <font>
+                <Font size="15.0" />
+            </font>
+        </Button>
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="266.0" prefHeight="36.0" prefWidth="852.0" wrapText="true" />
+        <Label layoutX="24" layoutY="316" text="Clientes registrados">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <TableView fx:id="tblClientes" layoutX="24.0" layoutY="350.0" prefHeight="220.0" prefWidth="852.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colRut" prefWidth="120.0" text="RUT" />
+                <TableColumn fx:id="colNombreCompleto" prefWidth="270.0" text="NOMBRE COMPLETO" />
+                <TableColumn fx:id="colCorreo" prefWidth="260.0" text="CORREO" />
+                <TableColumn fx:id="colTelefono" prefWidth="152.0" text="TELÉFONO" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

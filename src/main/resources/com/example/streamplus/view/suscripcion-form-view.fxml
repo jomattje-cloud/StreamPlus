@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Formulario de suscripción (RF1): se abre en una ventana aparte desde la ventana principal -->
+<VBox prefWidth="860.0" stylesheets="@streamplus.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.streamplus.controller.SuscripcionFormController">
+    <children>
+        <!-- Encabezado -->
+        <VBox styleClass="encabezado">
+            <children>
+                <Label fx:id="lblTitulo" styleClass="titulo" text="Nueva suscripción" />
+                <Label styleClass="subtitulo" text="Los campos de YouTube o de Netflix se habilitan según la plataforma elegida" />
+            </children>
+        </VBox>
+
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="14.0" />
+            </padding>
+            <children>
+                <!-- Datos comunes -->
+                <Label text="Datos de la suscripción" />
+                <GridPane hgap="12.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140.0" />
+                        <ColumnConstraints minWidth="250.0" />
+                        <ColumnConstraints minWidth="150.0" />
+                        <ColumnConstraints minWidth="230.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbTipo" prefWidth="230.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Código:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" prefWidth="200.0" promptText="SUS12345" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbCliente" prefWidth="230.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Fecha contratación:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <DatePicker fx:id="dpFechaContratacion" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                        <Button fx:id="btnNuevoCliente" text="+ NUEVO CLIENTE" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label fx:id="lblCupo" wrapText="true" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+
+                        <Label text="Nombre usuario:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtNombreUsuario" prefWidth="230.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label text="Correo:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtCorreo" prefWidth="200.0" promptText="nombre@dominio.cl" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <ComboBox fx:id="cmbEstado" prefWidth="230.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    </children>
+                </GridPane>
+
+                <Separator />
+
+                <!-- Datos propios de cada tipo (RF6) -->
+                <HBox spacing="30.0">
+                    <children>
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="140.0" />
+                                <ColumnConstraints minWidth="230.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Datos de YouTube" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0" />
+                                <Label text="Plan:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbPlanYouTube" prefWidth="210.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Usuarios (1-6):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <Spinner fx:id="spnUsuarios" prefWidth="110.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <CheckBox fx:id="chkYouTubeMusic" text="Acceso a YouTube Music" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                            </children>
+                        </GridPane>
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="150.0" />
+                                <ColumnConstraints minWidth="230.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Datos de Netflix" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0" />
+                                <Label text="Plan:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbPlanNetflix" prefWidth="210.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Pantallas (1-4):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <Spinner fx:id="spnPantallas" prefWidth="110.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Calidad de imagen:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <ComboBox fx:id="cmbCalidad" prefWidth="110.0" promptText="..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </HBox>
+
+                <!-- Mensajes y botones -->
+                <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34.0" wrapText="true" />
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnCancelar" text="CANCELAR" />
+                        <Button fx:id="btnGuardar" styleClass="boton-crear" text="GUARDAR" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

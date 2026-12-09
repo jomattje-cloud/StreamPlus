@@ -1,0 +1,19 @@
+/* StreamPlus - hoja de estilos (RF7): la usan todas las ventanas */
+
+/* Encabezado morado con texto blanco */
+.encabezado { -fx-background-color: #6A1B9A; -fx-padding: 12 20; }
+.titulo     { -fx-text-fill: white; -fx-font-size: 20px; }
+.subtitulo  { -fx-text-fill: white; }
+
+/* Botones de guardar (verde) y eliminar (rojo) */
+.boton-crear    { -fx-background-color: #2E7D32; -fx-text-fill: white; }
+.boton-eliminar { -fx-background-color: #C62828; -fx-text-fill: white; }
+
+/* I2: color según el estado (filas de la tabla y leyenda) */
+.estado-pendiente  { -fx-background-color: #fff3cd; }
+.estado-activa     { -fx-background-color: #d4edda; }
+.estado-suspendida { -fx-background-color: #ffe0b2; }
+.estado-cancelada  { -fx-background-color: #f8d7da; }
+
+/* La fila seleccionada se ve azul, sin importar su estado */
+.table-row-cell:selected { -fx-background-color: #3b82f6; }

@@ -61,7 +61,7 @@
                 <version>0.0.8</version>
                 <configuration>
                     <!-- Sin module-info: la clase principal va sin nombre de módulo -->
-                    <mainClass>com.example.streamplus.HelloApplication</mainClass>
+                    <mainClass>com.example.streamplus.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>

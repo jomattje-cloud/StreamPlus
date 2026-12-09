@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Ventana principal (RF2): tabla de suscripciones, buscador en tiempo real (RF3) y botones de acción -->
+<VBox prefHeight="640.0" prefWidth="1000.0" stylesheets="@streamplus.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.streamplus.controller.MainController">
+    <children>
+        <!-- Encabezado -->
+        <VBox styleClass="encabezado">
+            <children>
+                <Label styleClass="titulo" text="STREAMPLUS — SUSCRIPCIONES" />
+                <Label styleClass="subtitulo" text="Registro, búsqueda y control de estados de las suscripciones de YouTube y Netflix" />
+            </children>
+        </VBox>
+
+        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="14.0" />
+            </padding>
+            <children>
+                <!-- Buscador -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscar" prefWidth="380.0" promptText="Código, RUT o nombre del cliente" />
+                        <Label fx:id="lblResultados" />
+                    </children>
+                </HBox>
+
+                <!-- Botones -->
+                <HBox spacing="10.0">
+                    <children>
+                        <Button fx:id="btnNueva" styleClass="boton-crear" text="NUEVA" />
+                        <Button fx:id="btnEditar" text="EDITAR" />
+                        <Button fx:id="btnEliminar" styleClass="boton-eliminar" text="ELIMINAR" />
+                        <Button fx:id="btnRenovar" text="RENOVAR" />
+                        <Button fx:id="btnDetalle" text="DETALLE" />
+                        <Button fx:id="btnClientes" text="CLIENTES" />
+                    </children>
+                </HBox>
+
+                <!-- Leyenda de colores por estado (I2) -->
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <children>
+                        <Label text="Estados:" />
+                        <Label styleClass="estado-pendiente" text=" Pendiente " />
+                        <Label styleClass="estado-activa" text=" Activa " />
+                        <Label styleClass="estado-suspendida" text=" Suspendida " />
+                        <Label styleClass="estado-cancelada" text=" Cancelada " />
+                    </children>
+                </HBox>
+
+                <!-- Tabla (RF2): identificador, tipo, cliente, estado y valor calculado -->
+                <TableView fx:id="tblSuscripciones" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="90.0" text="CÓDIGO" />
+                        <TableColumn fx:id="colTipo" prefWidth="85.0" text="PLATAFORMA" />
+                        <TableColumn fx:id="colCliente" prefWidth="210.0" text="CLIENTE" />
+                        <TableColumn fx:id="colPlan" prefWidth="250.0" text="PLAN" />
+                        <TableColumn fx:id="colCosto" prefWidth="90.0" text="COSTO MES" />
+                        <TableColumn fx:id="colVencimiento" prefWidth="100.0" text="VENCIMIENTO" />
+                        <TableColumn fx:id="colEstado" prefWidth="100.0" text="ESTADO" />
+                    </columns>
+                </TableView>
+
+                <!-- Mensajes de éxito o error -->
+                <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34.0" wrapText="true" />
+            </children>
+        </VBox>
+    </children>
+</VBox>
